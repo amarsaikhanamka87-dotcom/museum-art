@@ -1,22 +1,28 @@
 'use client';
 
-/** Low walnut gallery bench with a charcoal cushion. */
+/** Walnut gallery bench with a deep red velvet cushion and gilt feet. */
 export function Bench({ x, z }: { x: number; z: number }) {
   return (
     <group position={[x, 0, z]}>
-      <mesh position={[0, 0.4, 0]} castShadow>
-        <boxGeometry args={[1.6, 0.09, 0.48]} />
-        <meshStandardMaterial color="#2f2a26" roughness={0.85} />
+      <mesh position={[0, 0.42, 0]}>
+        <boxGeometry args={[1.6, 0.11, 0.5]} />
+        <meshStandardMaterial color="#5a1d1a" roughness={0.8} />
       </mesh>
-      <mesh position={[0, 0.33, 0]}>
-        <boxGeometry args={[1.62, 0.05, 0.5]} />
-        <meshStandardMaterial color="#4a3322" roughness={0.55} />
+      <mesh position={[0, 0.34, 0]}>
+        <boxGeometry args={[1.66, 0.06, 0.54]} />
+        <meshStandardMaterial color="#3b2418" roughness={0.45} />
       </mesh>
-      {[-0.68, 0.68].map((legX) => (
-        <mesh key={legX} position={[legX, 0.16, 0]}>
-          <boxGeometry args={[0.07, 0.32, 0.4]} />
-          <meshStandardMaterial color="#3b2a1e" roughness={0.6} />
-        </mesh>
+      {[-0.7, 0.7].map((legX) => (
+        <group key={legX}>
+          <mesh position={[legX, 0.17, 0]}>
+            <boxGeometry args={[0.08, 0.3, 0.42]} />
+            <meshStandardMaterial color="#3b2418" roughness={0.45} />
+          </mesh>
+          <mesh position={[legX, 0.02, 0]}>
+            <boxGeometry args={[0.12, 0.04, 0.46]} />
+            <meshStandardMaterial color="#c9a35c" metalness={1} roughness={0.3} />
+          </mesh>
+        </group>
       ))}
     </group>
   );

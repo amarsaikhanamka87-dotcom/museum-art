@@ -6,8 +6,10 @@ import { getArtwork } from '@/content/artworks';
 import type { Artwork } from '@/content/types';
 import { ArtFrame } from './art-frame';
 import { Bench } from './bench';
+import { Column } from './column';
+import { GalleryLights } from './gallery-lights';
 import { displayHeightFor, type Placement } from './placements';
-import { RoomShell } from './room-shell';
+import { FloorMedallion, RoomShell } from './room-shell';
 
 const HALF_WIDTH = 6.4;
 const layout: [string, number, number, number][] = [
@@ -57,16 +59,24 @@ function Dolly({ reduceMotion, isPortrait }: { reduceMotion: boolean; isPortrait
   return null;
 }
 
-/** The museum entrance: a warm room with the collection on three walls. */
+/** The museum entrance: a marble Roman-style hall with the collection on three walls. */
 export default function HomeScene({ reduceMotion, isPortrait }: { reduceMotion: boolean; isPortrait: boolean }) {
   return (
     <Canvas dpr={[1, isPortrait ? 1.4 : 1.75]} camera={{ fov: isPortrait ? 62 : 42, near: 0.1, far: 60, position: [0, 1.9, 15.5] }} gl={{ antialias: true }}>
       <color attach="background" args={['#0d0c0a']} />
       <fog attach="fog" args={['#0d0c0a', 12, 26]} />
-      <ambientLight intensity={0.3} color="#ffe9cc" />
-      <hemisphereLight args={['#fff1dc', '#2a1d12', 0.3]} />
+      <GalleryLights />
       <Suspense fallback={null}>
         <RoomShell start={-HALF_WIDTH} end={HALF_WIDTH} depth={16} reflective={!isPortrait} />
+        {[-6.0, -2.2, 2.2, 6.0].map((x) => (
+          <Column key={x} x={x} z={0.4} />
+        ))}
+        {[-1, 1].map((side) => (
+          <group key={side} position={[side * (HALF_WIDTH - 0.3), 0, 5.4]}>
+            <Column x={0} z={0} />
+          </group>
+        ))}
+        <FloorMedallion x={0} z={7.2} radius={1.25} />
         {placements.map((placement) => (
           <ArtFrame key={placement.artwork.id} placement={placement} />
         ))}

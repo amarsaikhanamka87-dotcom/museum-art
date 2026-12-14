@@ -24,7 +24,7 @@ function WorkTile({ artwork }: { artwork: Artwork }) {
   return (
     <button type="button" onClick={() => openLot(artwork.id)} className="group text-left">
       <span className="flex aspect-[4/5] items-center justify-center rounded-[1.5rem] bg-[radial-gradient(ellipse_at_50%_30%,#4a3b2c,#1a1612)] p-8">
-        <span data-art-anchor={artwork.id} className="relative block w-full" style={{ aspectRatio: `${artwork.image.width / artwork.image.height}` }}>
+        <span data-art-anchor={artwork.id} className={`relative block w-full ${artwork.kind === 'painting' ? 'frame-gilt [--gilt:12px]' : ''}`} style={{ aspectRatio: `${artwork.image.width / artwork.image.height}` }}>
           <Image src={artwork.image.thumb} alt={artwork.title} fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.6)] transition duration-700 group-hover:scale-[1.03]" />
         </span>
       </span>

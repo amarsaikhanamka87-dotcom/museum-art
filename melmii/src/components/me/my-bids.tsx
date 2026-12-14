@@ -38,7 +38,7 @@ function BidRow({ lot }: { lot: LotState }) {
   return (
     <li>
       <button type="button" onClick={() => openLot(lot.lotId)} className="grid w-full grid-cols-[4.5rem_1fr] items-center gap-5 py-6 text-left md:grid-cols-[5rem_1.4fr_1fr_1fr_1fr]">
-        <span data-art-anchor={lot.lotId} className="relative block aspect-square overflow-hidden rounded-xl bg-walnut/40">
+        <span data-art-anchor={lot.lotId} className="frame-gilt-inset relative block aspect-square overflow-hidden bg-walnut/40">
           <Image src={artwork.image.thumb} alt="" fill sizes="80px" className="object-cover" />
         </span>
         <span>

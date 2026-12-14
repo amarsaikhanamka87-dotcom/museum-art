@@ -29,7 +29,7 @@ export default function ArtistsPage() {
                   </div>
                   <div className="flex items-center gap-3">
                     {works.map((work) => (
-                      <span key={work.id} className="relative block h-20 w-20 overflow-hidden rounded-xl bg-walnut/40 md:h-24 md:w-24">
+                      <span key={work.id} className="frame-gilt-inset relative block h-20 w-20 overflow-hidden bg-walnut/40 md:h-24 md:w-24">
                         <Image src={work.image.thumb} alt="" fill sizes="96px" className="object-cover transition duration-700 group-hover:scale-105" />
                       </span>
                     ))}

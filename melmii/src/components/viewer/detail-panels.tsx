@@ -100,7 +100,7 @@ export function RelatedPanel({ artwork, onSelect }: { artwork: Artwork; onSelect
       <div className="no-scrollbar -mx-1 flex gap-3 overflow-x-auto px-1 pb-1">
         {related.map((item) => (
           <button key={item.id} type="button" onClick={() => onSelect(item.id)} className="group w-28 shrink-0 text-left">
-            <span className="relative block aspect-square overflow-hidden rounded-xl bg-ink/50">
+            <span className="frame-gilt-inset relative block aspect-square overflow-hidden bg-ink/50 [--gilt:5px]">
               <Image src={item.image.thumb} alt="" fill sizes="112px" className="object-contain p-1.5 transition duration-500 group-hover:scale-105" />
             </span>
             <span className="mt-2 block truncate text-[0.75rem] text-ivory/80">{item.title}</span>

@@ -27,7 +27,7 @@ function EndingSoonCard({ lotId }: { lotId: string }) {
 
   return (
     <button type="button" onClick={() => openLot(lotId)} className="glass flex w-[380px] items-center gap-4 rounded-[1.5rem] p-3 pr-5 text-left transition hover:bg-ivory/10">
-      <span data-art-anchor={lotId} className="relative block h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-ink/40">
+      <span data-art-anchor={lotId} className="frame-gilt-inset relative block h-20 w-20 shrink-0 overflow-hidden bg-ink/40">
         <Image src={artwork.image.thumb} alt="" fill sizes="80px" className="object-cover" />
       </span>
       <span className="min-w-0 flex-1">

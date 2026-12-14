@@ -55,12 +55,40 @@ Countdowns in the browser are display-only, corrected by the measured offset to 
 - Add rate limiting, anti-sniping (deadline extension), reserve prices, and an audit log.
 - Payments and settlement need a licensed provider and legal review. None of that is included here.
 
+## Exhibition hall and admin
+
+`/exhibition` is a round гэр-shaped hall (React Three Fiber, radius 12 m). Four red багана hold up one
+great painted тооно open to the sky; угалз-painted унь radiate to the хана over a lining painted with mandala
+medallions, coloured clouds and a ring of blue cloud хээ round the тооно. A chandelier hangs on a red rope;
+the floor is polished marble with a rosso ring and an өлзий under the тооно. Pictures hang round the хана
+(`wall` = left/right half seen from the door, `along` = metres round the wall from the door; the хоймор is
+at ~37.7 m); sculptures stand at `x` (west −/east +) and `along` (metres from the door, centre = 12).
+Scroll / ↑↓ walks where you look, drag / ←→ turns all the way round (drag down to look up), hovering a work
+brings it forward, clicking sits you square in front of it (←→ next work round the hall, Esc stands up).
+Phones get the swipeable 2D hall.
+
+`/admin` adds pictures (JPG/PNG/WEBP) and sculptures (uploaded `.glb` model, transparent PNG
+cut-out, or the built-in gilded суврага / bronze urn), and places them by dragging on a plan of the hall.
+
+| | |
+|---|---|
+| Access | `ADMIN_PASSWORD` in `.env.local`. Unset: open during `next dev` only, disabled in production |
+| Storage | `data/exhibition.json` and `data/uploads/` on the server's disk (git-ignored) |
+| Uploads | Checked by size and real file type (magic bytes), stored under random names, served by `/api/uploads/[file]` |
+| API | `GET /api/exhibition`, `POST /api/admin/exhibits`, `PATCH`/`DELETE /api/admin/exhibits/[id]` (zod-validated) |
+
+Local disk storage suits one server. For a hosted deployment, move the layout to a database table and
+the files to object storage (e.g. Supabase Storage).
+
 ## Structure
 
 ```
-src/app                 routes: / · /exhibition · /auction · /artists · /artists/[id] · /me · /api/auction
+src/app                 routes: / · /exhibition · /auction · /artists · /artists/[id] · /me · /admin · /api/*
 src/content             artworks, artists (structured, replaceable)
-src/components/three    3D gallery: room, frames, glass vitrines, GSAP camera rig
+src/components/gallery  3D round гэр hall: architecture, exhibits, walk/seat camera
+src/components/three    shared 3D parts: gilt frames, marble and Mongolian pattern textures, home room
+src/components/admin    admin: plan editor, add/edit forms
+src/server/exhibition   layout store, uploads, admin session
 src/components/viewer   detail view: zoom stage, hotspots, glass panels, mobile sheet
 src/components/auction  provider, bid form, history, countdown
 src/server/auction      repositories (memory / Supabase), validation, bidder identity

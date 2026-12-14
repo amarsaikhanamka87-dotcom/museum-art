@@ -16,11 +16,11 @@ export function LitArtwork({ artwork, sizes, maxHeight, priority = false }: LitA
   return (
     <div
       className="relative flex flex-col items-center justify-center overflow-hidden rounded-[1.75rem] px-8 py-12"
-      style={{ background: 'radial-gradient(ellipse 55% 60% at 50% 28%, #4d3e2e 0%, #251f19 55%, #15120f 100%)' }}
+      style={{ background: 'radial-gradient(ellipse 55% 60% at 50% 28%, #5c5739 0%, #302e1e 55%, #0e0d0a 100%)' }}
     >
       <span
         data-art-anchor={artwork.id}
-        className={`relative block shadow-[0_28px_50px_-18px_rgba(0,0,0,0.85)] ${isPhoto ? 'outline outline-[14px] outline-[#efe9dc] ring-[18px] ring-[#141210]' : 'ring-[5px] ring-[#a8854c]'}`}
+        className={`relative block shadow-[0_28px_50px_-18px_rgba(0,0,0,0.85)] ${isPhoto ? 'outline outline-[14px] outline-[#efe9dc] ring-[18px] ring-[#141210]' : 'frame-gilt [--gilt:18px]'}`}
         style={{ aspectRatio: `${aspect}`, height: `min(${maxHeight}, calc((100vw - 4rem) / ${aspect}))` }}
       >
         <Image src={artwork.image.src} alt={artwork.title} fill sizes={sizes} priority={priority} className="object-contain" />
